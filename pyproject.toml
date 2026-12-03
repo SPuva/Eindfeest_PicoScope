@@ -7,7 +7,12 @@ authors = [
     { name = "S", email = "sara.porta.etssam@atudent.uva.nl" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pypicosdk>=1.7.5",
+    "scipy>=1.18.1",
+]
 
 [project.scripts]
 experiment = "experiment:main"
