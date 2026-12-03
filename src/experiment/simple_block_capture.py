@@ -21,7 +21,7 @@ import pypicosdk as psdk
 SAMPLES = 5_000
 
 # Create "scope" class and initialize PicoScope
-scope = psdk.ps6000a()
+scope = psdk.ps5000a()
 scope.open_unit()
 
 # Print the returned serial number of the initialized instrument
