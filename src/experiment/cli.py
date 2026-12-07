@@ -3,6 +3,8 @@ import pypicosdk as psdk
 
 from experiment.pico_device import PicoScope
 
+functions =  ['sine', 'square', 'triangle', 'ramp_up', 'ramp_down', 
+              'sinc', 'gaussian', 'half_sine', 'dc_voltage', 'pwm', 'whitenoise', 'prbs', 'arbitrary']
 
 @click.group()
 def pico_group():
@@ -25,7 +27,7 @@ def pico_group():
     "--wave",
     "-w",
     help="The shape of the wave produced by the signal.",
-    default="SINE",
+    default="sine",
     show_default=True,
 )
 @click.option(
@@ -70,7 +72,7 @@ def pico_group():
 def scan_pico(
     frequency, pk2pk, wave, threshold, sample_rate,  samples, autotrigger, graph
 ):
-    wave_type = f"psdk.WAVEFORM.{wave}"
+    
 
     pico = PicoScope()
     pico.open_unit()
@@ -79,3 +81,7 @@ def scan_pico(
         autotrigger
     )
     pico.plot_graph(time_axis, channel_buffer)
+    
+    if graph:
+        pass
+        

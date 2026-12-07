@@ -55,11 +55,11 @@ class PicoScope:
         autotrigger=0
     ):
       
-        wave_type = "sine"
+        
         unit = psdk.SAMPLE_RATE.MSPS
       
         # Set siggen to 1MHz & 0.8Vpkpk output sine wave
-        self.scope.set_siggen(frequency=frequency, pk2pk=pk2pk, wave_type=wave_type)
+        self.scope.set_siggen(frequency=frequency, pk2pk=pk2pk, wave_type=wave)
 
         # Enable channel A with +/- 1V range (2V total dynamic range)
         self.scope.set_channel(channel=psdk.CHANNEL.A, range=psdk.RANGE.V1)
