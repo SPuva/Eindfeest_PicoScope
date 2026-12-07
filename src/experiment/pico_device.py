@@ -22,14 +22,15 @@ from matplotlib import pyplot as plt
 
 # Create a local variable to hold number of samples for use in later functions
 SAMPLES = 100_000
-frequency=1000
-pk2pk=0.8
-wave_type=psdk.WAVEFORM.SQUARE
-threshold=0.02
-sample_rate=100
-unit=psdk.SAMPLE_RATE.MSPS
+frequency = 1000
+pk2pk = 0.8
+wave_type = psdk.WAVEFORM.SQUARE
+threshold = 0.02
+sample_rate = 100
+unit = psdk.SAMPLE_RATE.MSPS
 
 # ---------------------------------------------------------------------------------- #
+
 
 class PicoScope:
     def __init__(self):
@@ -43,7 +44,20 @@ class PicoScope:
         # Print the returned serial number of the initialized instrument
         return self.scope.get_unit_serial()
 
-    def scan(self, frequency, pk2pk, wave_type, threshold, sample_rate, unit= psdk.SAMPLE_RATE.MSPS, samples= SAMPLES, autotrigger =0):
+    def scan(
+        self,
+        frequency,
+        pk2pk,
+        wave,
+        threshold,
+        sample_rate,
+        samples=SAMPLES,
+        autotrigger=0
+    ):
+      
+        wave_type = "sine"
+        unit = psdk.SAMPLE_RATE.MSPS
+      
         # Set siggen to 1MHz & 0.8Vpkpk output sine wave
         self.scope.set_siggen(frequency=frequency, pk2pk=pk2pk, wave_type=wave_type)
 
@@ -51,10 +65,14 @@ class PicoScope:
         self.scope.set_channel(channel=psdk.CHANNEL.A, range=psdk.RANGE.V1)
 
         # Configure a simple rising edge trigger for channel A, wait indefinitely (do not auto trigger)
-        self.scope.set_simple_trigger(channel=psdk.CHANNEL.A, threshold=threshold, auto_trigger=autotrigger)
+        self.scope.set_simple_trigger(
+            channel=psdk.CHANNEL.A, threshold=threshold, auto_trigger=autotrigger
+        )
 
         # Helper function to set timebase of scope via requested sample rate
-        TIMEBASE = self.scope.sample_rate_to_timebase(sample_rate=sample_rate, unit=unit)
+        TIMEBASE = self.scope.sample_rate_to_timebase(
+            sample_rate=sample_rate, unit=unit
+        )
 
         # Unused alternate methods to set sample rate / interval
         # TIMEBASE = 2                                      # direct driver timebase
@@ -64,17 +82,18 @@ class PicoScope:
         # print(self.scope.get_actual_sample_rate())
 
         # Perform simple block capture via help function (inc. buffer setup, time axis, mV conversion etc.)
-        channel_buffer, time_axis = self.scope.run_simple_block_capture(TIMEBASE, SAMPLES)
+        channel_buffer, time_axis = self.scope.run_simple_block_capture(
+            TIMEBASE, SAMPLES
+        )
 
         # time_base, unit = scope.get_time_axis(...)
 
         # Release the device from the driver
         # scope.close_unit()
         return channel_buffer, time_axis
-      
-    def close_unit(self):
-      self.scope.close_unit()
 
+    def close_unit(self):
+        self.scope.close_unit()
 
     def plot_graph(self, time_axis, channel_buffer, channel=psdk.CHANNEL.A):
         # Use matplotlib to setup the graph and plot the data
@@ -89,13 +108,12 @@ class PicoScope:
 
         # Display the completed plot
         plt.show()
-    
-    
-if __name__ ==  "__main__":
-  pico = PicoScope()
-  pico.open_unit()
-  channel_buffer, time_axis = pico.scan(frequency, pk2pk, wave_type, threshold, sample_rate)
-  pico.plot_graph(time_axis, channel_buffer)
-  
-  
-    
+
+
+if __name__ == "__main__":
+    pico = PicoScope()
+    pico.open_unit()
+    channel_buffer, time_axis = pico.scan(
+        frequency, pk2pk, wave_type, threshold, sample_rate
+    )
+    pico.plot_graph(time_axis, channel_buffer)
