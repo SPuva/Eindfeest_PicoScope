@@ -19,6 +19,7 @@ uv sync
 source .venv/bin/activate
 ```
 
+
 #### Examples of usage
 
 ```bash
@@ -47,5 +48,12 @@ functions = [
     "prbs",
     "arbitrary",
 ]
+
+
+### Flags
+| Flag | Usage | Example |
+|-------|-------|---------|
+|Frequency | "--frequency", "-f" |picoscope scan-pico --wave "sine" --graph --frequency 2000 |
+
 
 
