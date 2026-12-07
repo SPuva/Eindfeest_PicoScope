@@ -45,7 +45,6 @@ functions = [
     "dc_voltage",
     "pwm",
     "whitenoise",
-    "prbs",
     "arbitrary",
 ]
 
@@ -53,8 +52,11 @@ functions = [
 ### Flags
 | Flag | Usage | Example | Meaning | Default |
 |-------|-------|---------|-------|-------|
-|Frequency | "--frequency", "-f" |picoscope scan-pico --wave "sine" --graph --frequency 2000 | Frequency of the signal | 1000|
+|Frequency | "--frequency", "-f" |picoscope scan-pico  --frequency 2000 | Frequency of the signal | 1000|
 | Peak to Peak | "--pk2pk", "-p" | picoscope scan-pic -p 0.8 | The voltage between two consecutive peaks. | 0.8 |
+|Wave-form |  "--wave", "-w" | picoscope scan-pico --wave "sine" | The shape of the wave produced by the signal. | sine |
+| Threshold | "--threshold", "-t" | picoscope scan-pico -t 0.03 | 0.02 |
+
 
 
 
