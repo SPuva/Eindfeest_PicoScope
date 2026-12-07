@@ -3,8 +3,22 @@ import pypicosdk as psdk
 
 from experiment.pico_device import PicoScope
 
-functions =  ['sine', 'square', 'triangle', 'ramp_up', 'ramp_down', 
-              'sinc', 'gaussian', 'half_sine', 'dc_voltage', 'pwm', 'whitenoise', 'prbs', 'arbitrary']
+functions = [
+    "sine",
+    "square",
+    "triangle",
+    "ramp_up",
+    "ramp_down",
+    "sinc",
+    "gaussian",
+    "half_sine",
+    "dc_voltage",
+    "pwm",
+    "whitenoise",
+    "prbs",
+    "arbitrary",
+]
+
 
 @click.group()
 def pico_group():
@@ -37,7 +51,7 @@ def pico_group():
     "a conducting path between the source and the drain terminals ",
     default=0.02,
     show_default=True,
-    type = int,
+    type=int,
 )
 @click.option(
     "--sample_rate",
@@ -45,16 +59,15 @@ def pico_group():
     help="Number of samples per second.",
     default=100,
     show_default=True,
-    type = int,
+    type=int,
 )
-
 @click.option(
     "--samples",
     "-s",
     help="Number of samples that will be measured",
     default=100_000,
     show_default=True,
-    type = int,
+    type=int,
 )
 @click.option(
     "--autotrigger",
@@ -70,18 +83,14 @@ def pico_group():
     show_default=True,
 )
 def scan_pico(
-    frequency, pk2pk, wave, threshold, sample_rate,  samples, autotrigger, graph
+    frequency, pk2pk, wave, threshold, sample_rate, samples, autotrigger, graph
 ):
-    
 
     pico = PicoScope()
     pico.open_unit()
     channel_buffer, time_axis = pico.scan(
-        frequency, pk2pk, wave, threshold, sample_rate, samples,
-        autotrigger
+        frequency, pk2pk, wave, threshold, sample_rate, samples, autotrigger
     )
-    pico.plot_graph(time_axis, channel_buffer)
-    
-    if graph:
-        pass
-        
+    pico.plot_graph(time_axis, channel_buffer, graph, wave)
+
+ 

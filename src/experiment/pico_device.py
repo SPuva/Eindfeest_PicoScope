@@ -17,6 +17,7 @@ Setup:
 
 import pypicosdk as psdk
 from matplotlib import pyplot as plt
+from experiment.aux_function import name_file
 
 # ------------------------- LOCAL VARIABLES TO TEST THE CLASS----------------------- #
 
@@ -95,7 +96,7 @@ class PicoScope:
     def close_unit(self):
         self.scope.close_unit()
 
-    def plot_graph(self, time_axis, channel_buffer, channel=psdk.CHANNEL.A):
+    def plot_graph(self, time_axis, channel_buffer, graph, wave, channel=psdk.CHANNEL.A):
         # Use matplotlib to setup the graph and plot the data
         plt.plot(time_axis, channel_buffer[channel])
         plt.xlabel("Time (ns)")
@@ -105,6 +106,9 @@ class PicoScope:
 
         # Set the Y axis of the graph to the largest voltage range selected for enabled channels, in mV
         plt.ylim(self.scope.get_ylim())
+        if graph:
+          graph_name = name_file("graph", wave)
+          plt.savefig(graph_name)
 
         # Display the completed plot
         plt.show()
