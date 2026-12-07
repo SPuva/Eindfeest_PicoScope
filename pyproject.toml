@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
+    "click>=8.5.1",
     "matplotlib>=3.11.2",
     "pandas>=3.1.2",
     "pypicosdk>=1.7.5",
