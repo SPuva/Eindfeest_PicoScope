@@ -14,55 +14,88 @@ Requirements:
 Setup:
   - Connect Channel A to the AWG output
 """
-from matplotlib import pyplot as plt
+
 import pypicosdk as psdk
+from matplotlib import pyplot as plt
+
+# ------------------------- LOCAL VARIABLES TO TEST THE CLASS----------------------- #
 
 # Create a local variable to hold number of samples for use in later functions
 SAMPLES = 100_000
+frequency=1000
+pk2pk=0.8
+wave_type=psdk.WAVEFORM.SQUARE
+threshold=0.02
+sample_rate=100
+unit=psdk.SAMPLE_RATE.MSPS
 
-# Create "scope" class and initialize PicoScope
-scope = psdk.ps5000a()
-scope.open_unit()
+# ---------------------------------------------------------------------------------- #
 
-# Print the returned serial number of the initialized instrument
-print(scope.get_unit_serial())
+class PicoScope:
+    def __init__(self):
+        self.scope = psdk.ps5000a()
 
-# Set siggen to 1MHz & 0.8Vpkpk output sine wave
-scope.set_siggen(frequency=100, pk2pk=0.8, wave_type=psdk.WAVEFORM.SINE)
+    # Create "scope" class and initialize PicoScope
+    def open_unit(self):
+        self.scope.open_unit()
 
-# Enable channel A with +/- 1V range (2V total dynamic range)
-scope.set_channel(channel=psdk.CHANNEL.A, range=psdk.RANGE.V1)
+    def print_serial_number(self):
+        # Print the returned serial number of the initialized instrument
+        return self.scope.get_unit_serial()
 
-# Configure a simple rising edge trigger for channel A, wait indefinitely (do not auto trigger)
-scope.set_simple_trigger(channel=psdk.CHANNEL.A, threshold=0.02, auto_trigger=0)
+    def scan(self, frequency, pk2pk, wave_type, threshold, sample_rate, unit= psdk.SAMPLE_RATE.MSPS, samples= SAMPLES, autotrigger =0):
+        # Set siggen to 1MHz & 0.8Vpkpk output sine wave
+        self.scope.set_siggen(frequency=frequency, pk2pk=pk2pk, wave_type=wave_type)
 
-# Helper function to set timebase of scope via requested sample rate
-TIMEBASE = scope.sample_rate_to_timebase(sample_rate=100, unit=psdk.SAMPLE_RATE.MSPS)
+        # Enable channel A with +/- 1V range (2V total dynamic range)
+        self.scope.set_channel(channel=psdk.CHANNEL.A, range=psdk.RANGE.V1)
 
-# Unused alternate methods to set sample rate / interval
-# TIMEBASE = 2                                      # direct driver timebase
-# TIMEBASE = scope.interval_to_timebase(2E-9)       # set timebase via requested sample interval
+        # Configure a simple rising edge trigger for channel A, wait indefinitely (do not auto trigger)
+        self.scope.set_simple_trigger(channel=psdk.CHANNEL.A, threshold=threshold, auto_trigger=autotrigger)
 
-# Print to console the actual sample rate selected by the device driver
-print(scope.get_actual_sample_rate())
+        # Helper function to set timebase of scope via requested sample rate
+        TIMEBASE = self.scope.sample_rate_to_timebase(sample_rate=sample_rate, unit=unit)
 
-# Perform simple block capture via help function (inc. buffer setup, time axis, mV conversion etc.)
-channel_buffer, time_axis = scope.run_simple_block_capture(TIMEBASE, SAMPLES)
+        # Unused alternate methods to set sample rate / interval
+        # TIMEBASE = 2                                      # direct driver timebase
+        # TIMEBASE = scope.interval_to_timebase(2E-9)       # set timebase via requested sample interval
 
-# time_base, unit = scope.get_time_axis(...)
+        # Print to console the actual sample rate selected by the device driver
+        # print(self.scope.get_actual_sample_rate())
 
-# Release the device from the driver
-# scope.close_unit()
+        # Perform simple block capture via help function (inc. buffer setup, time axis, mV conversion etc.)
+        channel_buffer, time_axis = self.scope.run_simple_block_capture(TIMEBASE, SAMPLES)
 
-# Use matplotlib to setup the graph and plot the data
-plt.plot(time_axis, channel_buffer[psdk.CHANNEL.A])
-plt.xlabel("Time (ns)")
+        # time_base, unit = scope.get_time_axis(...)
 
-plt.ylabel("Amplitude (mV)")
-plt.grid(True)
+        # Release the device from the driver
+        # scope.close_unit()
+        return channel_buffer, time_axis
+      
+    def close_unit(self):
+      self.scope.close_unit()
 
-# Set the Y axis of the graph to the largest voltage range selected for enabled channels, in mV
-plt.ylim(scope.get_ylim())
 
-# Display the completed plot
-plt.show()
+    def plot_graph(self, time_axis, channel_buffer, channel=psdk.CHANNEL.A):
+        # Use matplotlib to setup the graph and plot the data
+        plt.plot(time_axis, channel_buffer[channel])
+        plt.xlabel("Time (ns)")
+
+        plt.ylabel("Amplitude (mV)")
+        plt.grid(True)
+
+        # Set the Y axis of the graph to the largest voltage range selected for enabled channels, in mV
+        plt.ylim(self.scope.get_ylim())
+
+        # Display the completed plot
+        plt.show()
+    
+    
+if __name__ ==  "__main__":
+  pico = PicoScope()
+  pico.open_unit()
+  channel_buffer, time_axis = pico.scan(frequency, pk2pk, wave_type, threshold, sample_rate)
+  pico.plot_graph(time_axis, channel_buffer)
+  
+  
+    
