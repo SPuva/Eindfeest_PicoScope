@@ -6,6 +6,7 @@ You can adjust all kinds of different parameters to your taste e.g. wave-form, f
 
 ### Usage
 
+#### Installation
 ```bash
 git clone  https://github.com/SPuva/Eindfeest_PicoScope
 ```
@@ -17,5 +18,29 @@ uv sync
 ```bash
 source .venv/bin/activate
 ```
+
+#### Examples of usage
+
+```bash
+picoscope scan-pico --wave "sine" --graph
+```
+
+### Wave Functions available to choose from
+
+functions = [
+    "sine",
+    "square",
+    "triangle",
+    "ramp_up",
+    "ramp_down",
+    "sinc",
+    "gaussian",
+    "half_sine",
+    "dc_voltage",
+    "pwm",
+    "whitenoise",
+    "prbs",
+    "arbitrary",
+]
 
 
