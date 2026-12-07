@@ -92,5 +92,3 @@ def scan_pico(
         frequency, pk2pk, wave, threshold, sample_rate, samples, autotrigger
     )
     pico.plot_graph(time_axis, channel_buffer, graph, wave)
-
- 

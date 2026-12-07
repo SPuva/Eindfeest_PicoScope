@@ -25,6 +25,11 @@ source .venv/bin/activate
 picoscope scan-pico --wave "sine" --graph
 ```
 
+```bash
+picoscope scan-pico --wave "sine" --graph --frequency 2000
+```
+
+
 ### Wave Functions available to choose from
 
 functions = [
