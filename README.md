@@ -56,10 +56,9 @@ functions = [
 | Peak to Peak | "--pk2pk", "-p" | picoscope scan-pic -p 0.8 | The voltage between two consecutive peaks. | 0.8 |
 |Wave-form |  "--wave", "-w" | picoscope scan-pico --wave "sine" | The shape of the wave produced by the signal. | sine |
 | Threshold | "--threshold", "-t" | picoscope scan-pico -t 0.03 |The minimum gate-to-source voltage needed to create a conducting path between the source and the drain terminals |0.02 |
-| Sample Rate | "--sample_rate",
-    "-r" | picoscope scan-pico  --r 1_000 | Number of samples per second. | 100 |
+| Sample Rate | "--sample_rate", "-r" | picoscope scan-pico  --r 1_000 | Number of samples per second. | 100 |
 
-    
+
 
 
 
