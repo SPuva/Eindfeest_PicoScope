@@ -51,9 +51,10 @@ functions = [
 
 
 ### Flags
-| Flag | Usage | Example |
+| Flag | Usage | Example | Meaning | Default |
 |-------|-------|---------|
-|Frequency | "--frequency", "-f" |picoscope scan-pico --wave "sine" --graph --frequency 2000 |
+|Frequency | "--frequency", "-f" |picoscope scan-pico --wave "sine" --graph --frequency 2000 | Frequency of the signal | 1000|
+| Peak to Peak | "--pk2pk", "-p" | picoscope scan-pic -p 0.8 | The voltage between two consecutive peaks. | 0.8 |
 
 
 
