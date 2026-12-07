@@ -59,6 +59,8 @@ functions = [
 | Sample Rate | "--sample_rate", "-r" | picoscope scan-pico  --r 1_000 | Number of samples per second. | 100 |
 | Number of Samples | "--samples", "-s" |  picoscope scan-pico  -r 10_000 | Number of samples that will be measured | 100_000 |
 | Autotrigger | "--autotrigger", "-a" | picoscope scan-pico  --frequency 2000 -a 0 |he system will turn off automatically if there is no response (trigger = 1) | 0 |
+|Graph / No graph | "--graph" or "--no_graph" | picoscope scan-pico --wave "sine" --graph --frequency 2000 | Option to show or not a graph into the screen. | True |
+
 
 
 
