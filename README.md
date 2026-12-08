@@ -10,6 +10,9 @@ You can adjust all kinds of different parameters to your taste e.g. wave-form, f
 ```bash
 git clone  https://github.com/SPuva/Eindfeest_PicoScope
 ```
+```bash
+cd Eindfeest_PicoScope
+```
 
 ```bash
 uv sync
